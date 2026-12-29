@@ -1,6 +1,13 @@
+/-
+Copyright (c) 2025 Odd Sum Check contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Odd Sum Check contributors
+-/
+
 module
 
 import Mathlib
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 
 /-!
 # Odd Sum Verification
@@ -8,6 +15,8 @@ import Mathlib
 We prove that the sum of the first n positive odd
 numbers is equal to n squared.
 -/
+
+public section
 
 /-- The sum of the first n positive odd integers is n². -/
 theorem sum_first_n_odds (n : ℕ) :

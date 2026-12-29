@@ -28,3 +28,5 @@ theorem sum_first_n_odds (n : ℕ) :
       rw [Finset.sum_range_succ]
       rw [ih]
       ring
+
+#print axioms sum_first_n_odds

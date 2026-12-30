@@ -17,7 +17,7 @@ jobs:
         uses: leanprover-community/mathlib-update-action@v1
         with:
           # START CONFIGURATION BLOCK 1
-          lake_package_directory: odd-sum-check
+          lake_package_directory: .
           # END CONFIGURATION BLOCK 1
 
   do-update:
@@ -39,7 +39,7 @@ jobs:
         with:
           tag: ${{ matrix.tag }}
           # START CONFIGURATION BLOCK 2
-          lake_package_directory: odd-sum-check
+          lake_package_directory: .
           on_update_succeeds: pr
           on_update_fails: issue
           # END CONFIGURATION BLOCK 2

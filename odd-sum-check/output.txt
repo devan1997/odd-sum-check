@@ -1,0 +1,32 @@
+]633;E;echo "===== LEAN ENVIRONMENT DIAGNOSTICS =====";d6fd949b-f9b1-4ed7-97a7-7a50979e0dbc]633;C===== LEAN ENVIRONMENT DIAGNOSTICS =====
+Date: Wed Dec 30 00:15:40 UTC 2026
+
+===== PATH =====
+PATH=/vscode/bin/linux-x64/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/bin/remote-cli:/home/codespace/.local/bin:/usr/local/rubies/current/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/share/rbenv/shims:/usr/local/share/rbenv/bin:/usr/local/rubies/current/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/share/nvm/versions/node/v24.22.2/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools
+
+===== ELAN =====
+elan: NOT FOUND
+
+===== LEAN =====
+lean: NOT FOUND
+
+===== LAKE =====
+lake: NOT FOUND
+
+===== ELAN BIN DIRECTORY =====
+total 127376
+drwxr-xr-x 2 codespace codespace     4096 Dec 29 17:41 .
+drwxr-xr-x 5 codespace codespace     4096 Dec 29 17:08 ..
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 elan
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 lake
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 lean
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 lean-beam
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 lean-beam-mcp
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 leanc
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 leanchecker
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 leanmake
+-rwxr-xr-x 9 codespace codespace 14488656 Dec 29 17:41 leanpkg
+
+===== VERSION INFORMATION =====
+bash: lean: command not found
+bash: lake: command not found

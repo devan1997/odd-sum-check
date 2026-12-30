@@ -1,0 +1,30 @@
+===== STAGED CHANGE SUMMARY =====
+ .../workflows/lean_action_ci.yml                   | 13 +++++--
+ .github/workflows/update.yml                       | 45 ++++++++++++++++++++++
+ odd-sum-check/.github/workflows/create-release.yml | 22 -----------
+ odd-sum-check/.github/workflows/update.yml         | 41 --------------------
+ 4 files changed, 54 insertions(+), 67 deletions(-)
+
+===== STAGED FILE STATUS =====
+R  odd-sum-check/.github/workflows/lean_action_ci.yml -> .github/workflows/lean_action_ci.yml
+A  .github/workflows/update.yml
+D  odd-sum-check/.github/workflows/create-release.yml
+D  odd-sum-check/.github/workflows/update.yml
+?? odd-sum-check/output.txt
+?? odd-sum-check/project_configuration_diagnostics.txt
+?? odd-sum-check/repository_diagnostics.txt
+?? workflow_actionlint_report.txt
+?? workflow_directory_verification.txt
+?? workflow_final_validation.txt
+?? workflow_inspection.txt
+?? workflow_modification_verification.txt
+?? workflow_move_verification.txt
+?? workflow_precommit_review.txt
+?? workflow_release_removal.txt
+?? workflow_staging_review.txt
+?? workflow_tool_check.txt
+?? workflow_validation_report.txt
+
+===== STAGED CHANGE VALIDATION =====
+
+===== UNSTAGED CHANGES =====

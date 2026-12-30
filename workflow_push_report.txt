@@ -1,0 +1,9 @@
+===== PUSH CI WORKFLOW COMMIT =====
+To https://github.com/devan1997/odd-sum-check
+   fab6981..e3e215c  main -> main
+
+===== VERIFY LOCAL COMMIT =====
+e3e215c ci: relocate Lean workflows to repository root
+
+===== VERIFY REMOTE BRANCH =====
+e3e215c530d9286c4c711c0771b104a7846b4924	refs/heads/main

@@ -544,27 +544,3 @@ This is much more reliable than asking an AI whether its own answer is correct.
 ### Let's get your first project running
 
 I suggest we proceed one stage at a time rather than overwhelming you with all the setup at once.
-
-Your current setup Which environment would you prefer?
-
-GitHub Codespaces — full project development.
-
-Lean Web — easiest initial proof testing.
-
-I haven't created anything yet.
-
-How far have you progressed?
-
-Haven't started.
-
-Created my GitHub account/repository.
-
-Opened a Lean editor.
-
-Already have a proof running.
-
-I'm encountering an error.
-
-Continue setting up my project
-
-I'll guide you through the actual implementation, including debugging any Lean errors, rather than just giving you theoretical instructions.

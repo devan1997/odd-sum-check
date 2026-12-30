@@ -1,0 +1,7 @@
+===== ACTIONLINT VALIDATION =====
+
+===== YAML VALIDATION =====
+.github/workflows/lean_action_ci.yml: OK
+.github/workflows/update.yml: OK
+
+===== GIT VALIDATION =====

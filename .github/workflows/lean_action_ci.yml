@@ -20,15 +20,6 @@ jobs:
 
       - name: Build Lean project
         uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: odd-sum-check
 
-      - name: Configure Lean toolchain
-        run: |
-          cd odd-sum-check
-          elan default "$(cat lean-toolchain)"
-
-      - name: Generate documentation
+      - name: Generate documentation and deploy to GitHub Pages
         uses: leanprover-community/docgen-action@main
-        with:
-          lake-package-directory: odd-sum-check

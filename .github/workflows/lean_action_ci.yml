@@ -23,3 +23,11 @@ jobs:
 
       - name: Generate documentation and deploy to GitHub Pages
         uses: leanprover-community/docgen-action@main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run computational verification
+        run: python verify.py

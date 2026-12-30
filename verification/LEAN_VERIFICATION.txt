@@ -1,0 +1,8 @@
+CHECK: Lean project build
+DATE_UTC: 2026-12-30 13:27:17 UTC
+COMMAND: lake build
+
+ℹ [18483/18487] Replayed OddSumCheck.Basic
+info: OddSumCheck/Basic.lean:32:0: 'sum_first_n_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18487 jobs).
+RESULT: PASS

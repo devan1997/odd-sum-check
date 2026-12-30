@@ -1,0 +1,6 @@
+CHECK: Direct Lean theorem compilation
+DATE_UTC: 2026-12-30 13:27:40 UTC
+COMMAND: lake env lean OddSumCheck/Basic.lean
+
+'sum_first_n_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT: PASS

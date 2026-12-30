@@ -1,0 +1,17 @@
+CHECK: Python verification
+DATE_UTC: 2026-12-30 13:32:02 UTC
+COMMAND: python3 verify.py
+
+n=     0 | verified=True
+n=     1 | verified=True
+n=     2 | verified=True
+n=     3 | verified=True
+n=     5 | verified=True
+n=    10 | verified=True
+n=   100 | verified=True
+n=  1000 | verified=True
+n= 10000 | verified=True
+n=100000 | verified=True
+
+All computational tests passed.
+RESULT: PASS

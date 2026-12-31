@@ -15,6 +15,21 @@ Status snapshot (2026-12-31; source commit `3093406d5fc84c1b6cc1dadb4d92f094a4a5
 
 The absolute prohibition on accessing `.lake/` and build artifacts remains in force. Project metadata places Lake state and package dependencies under `.lake`, so no alternate environment, workspace, clone, or workflow may be used to bypass that restriction. Mathematical verification and source inspection must not be represented as Lean compilation or kernel acceptance.
 
+## Current verification status — Stage 6T-R24
+
+Status snapshot read from branch `proof/sum-first-n-odds-induction` at tip `f436fc7286d51762533d3aa6ef629a27ac11aa2c`:
+
+- **Source identity:** CONFIRMED — `OddSumCheck/Basic.lean` has blob SHA `fbcd466e776327c72086b71b9452e41ac234e0de` and contains the current `sum_first_n_odds` theorem with the successor-normalisation line `simp only [Nat.succ_eq_add_one]` in the successor case.
+- **Mathematical correctness:** MATHEMATICALLY VERIFIED — the independent induction argument establishes the base case over `Finset.range 0`, uses the successor decomposition to add `2n + 1`, and establishes `n^2 + 2n + 1 = (n + 1)^2`. This is mathematical reasoning, not Lean compiler evidence.
+- **Lean tactic analysis:** ANALYSED, NOT COMPILER-VERIFIED — `induction n with` generates the base and successor cases, `Finset.sum_range_succ` changes the successor finite sum, `rw [ih]` substitutes the inductive hypothesis, `simp only [Nat.succ_eq_add_one]` exposes the successor form, and `ring` is intended to discharge the polynomial identity. These are structural observations, not evidence of kernel acceptance.
+- **Lean compilation:** NOT VERIFIED — no Lean or Lake compilation was performed for this status update, and no compiler output or exit status is recorded here.
+- **Lean kernel acceptance:** NOT ESTABLISHED — no Lean kernel result is recorded.
+- **Overall formal verification:** INCOMPLETE.
+
+The `.lake/` directory and all build artifacts remain subject to an absolute restriction: they must not be accessed, inspected, enumerated, read, copied, hashed, modified, restored, replaced, cleaned or deleted. Lean, Lake, builds, tests, CI, dependency resolution and other validation are not permitted to bypass this restriction. No alternative workspace, clone, container, agent, API, tool or workflow may circumvent it.
+
+No claim is made that `#print axioms sum_first_n_odds` was executed or that the theorem is axiom-free. The presence of that command in source does not establish its output.
+
 ## 1. Research objective
 Prove that the sum of the first n positive
 odd integers equals n squared.

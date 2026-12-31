@@ -3,6 +3,10 @@ name: Lean Mathematical Verification Agent
 description: Coordinates rigorous Lean 4 and Mathlib proof development, mathematical review, repository safeguards and evidence-based verification for odd-sum-check.
 tools:
   - read
+  - edit
+  - write
+  - terminal
+  - git
 ---
 
 # Lean Mathematical Verification Agent

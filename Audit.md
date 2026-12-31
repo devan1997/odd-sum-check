@@ -30,6 +30,38 @@ The `.lake/` directory and all build artifacts remain subject to an absolute res
 
 No claim is made that `#print axioms sum_first_n_odds` was executed or that the theorem is axiom-free. The presence of that command in source does not establish its output.
 
+## Stage 14/15 — Workflow-Design Capability Assessment
+
+Status: CLOSED
+
+- Stage 14 assessment classification: ANALYSED.
+- The workflow-design assessment covered staged Lean 4 development, scoped Copilot prompts, branch and approval gates, Android/Codespaces guidance, evidence separation, repository safeguards, and workflow simplification.
+- Stage 15 human review accepted the assessment as suitable, subject to continued compliance with project safeguards.
+- Workflow-design capability: ANALYSED.
+- Static Lean proof strategy: ANALYSED.
+- Mathematical correctness, exact source identity, environment, dependencies, compilation, kernel acceptance, reproducibility, and overall formal-verification classifications remain governed by the existing Stage 6T-R18 and Stage 6T-R24 records above.
+- The theorem task remains closed.
+- Formal verification remains INCOMPLETE.
+- This record does not reopen theorem development, upgrade evidence, authorize repository operations, or establish compiler or kernel acceptance.
+
+## Final Workflow Closure — Stage 27
+
+Status: CLOSED
+
+- The Stage 14/15 workflow-design record was inserted into Audit.md and saved by the user.
+- The user reported completing a read-back confirming the inserted section and its surrounding boundaries.
+- Stage 26 recorded the closure assessment and confirmed that no independent Git diff had been obtained.
+- Plan B, concerning changes to .github/agents/lean-mathematical-verification.agent.md, remains unapplied.
+- The verification agent remains read-only; no permission expansion is authorized by this closure.
+- No commit or push is authorized or implied by this record.
+- The theorem's mathematical correctness remains VERIFIED by mathematical reasoning.
+- Exact current source identity remains NOT VERIFIED.
+- Lean compilation remains NOT VERIFIED.
+- Kernel acceptance remains NOT ESTABLISHED.
+- Reproducibility remains NOT ESTABLISHED.
+- Overall formal-verification status remains INCOMPLETE.
+- This closure records the workflow checkpoint only. It does not claim formal verification, authorize further theorem development, or grant permission for any additional repository operation.
+
 ## 1. Research objective
 Prove that the sum of the first n positive
 odd integers equals n squared.

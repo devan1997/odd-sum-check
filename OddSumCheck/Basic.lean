@@ -27,6 +27,7 @@ theorem sum_first_n_odds (n : ℕ) :
   | succ n ih =>
       rw [Finset.sum_range_succ]
       rw [ih]
+      simp only [Nat.succ_eq_add_one]
       ring
 
 #print axioms sum_first_n_odds

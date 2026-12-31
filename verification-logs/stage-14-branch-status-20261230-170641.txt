@@ -1,0 +1,14 @@
+===== STAGE 14: BRANCH VERIFICATION =====
+Date: Wed Dec 30 17:06:41 UTC 2026
+
+===== CURRENT BRANCH =====
+copilot/odd-sum-check-development
+
+===== TRACKING INFORMATION =====
+* copilot/odd-sum-check-development 73cd0ce [origin/copilot/odd-sum-check-development] Create Lean Mathematical Verification Agent configuration
+  main                              6cb7490 [origin/main: behind 2] General Fixes
+
+===== WORKING TREE =====
+## copilot/odd-sum-check-development...origin/copilot/odd-sum-check-development
+?? odd-sum-check-verification.tar.gz
+?? verification-logs/

@@ -1,0 +1,56 @@
+===== COMPLETE BRANCH GRAPH =====
+* 73cd0ce (HEAD -> copilot/odd-sum-check-development, origin/main, origin/copilot/odd-sum-check-development, origin/HEAD) Create Lean Mathematical Verification Agent configuration
+* 81446d9 Create lean-mathematical-verification agent template
+* 6cb7490 (main) General Fixes
+* 4d4a614 Add Python setup and verification step to CI
+* f34b89a ci: point Mathlib dependency updates at repository root
+* 21cb53e ci: fix root-level Lean build and documentation paths
+*   464f1dd Merge remote-tracking branch 'origin/main'
+|\  
+| * 455b4ee Configure Lean toolchain in CI workflow
+| * 1d4d611 Add names to CI steps in lean_action_ci.yml
+* | bfd8cd3 Merge GitHub workflows into repository root
+|/  
+* 6393f90 fix: correct docgen package directory input
+* 85de7b6 docs: save CI and repository diagnostic reports
+* e3e215c ci: relocate Lean workflows to repository root
+* fab6981 Add formally verified odd sum theorem
+* 79c42d2 almost there
+
+===== FIRST COMMIT DETAILS =====
+commit 73cd0ceb563ec4c6b7e70c3682e2caa8aae14c7d
+Author:     Devan <30158281+devan1997@users.noreply.github.com>
+AuthorDate: Wed Dec 30 16:58:13 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Dec 30 16:58:13 2026 +0200
+
+    Create Lean Mathematical Verification Agent configuration
+    
+    Added Lean Mathematical Verification Agent configuration with detailed roles, rules, and procedures for auditing and validating the odd-sum-check repository.
+
+ .../agents/lean-mathematical-verification.agent.md | 95 ++++++++++++++++++++--
+ 1 file changed, 86 insertions(+), 9 deletions(-)
+
+===== SECOND COMMIT DETAILS =====
+commit 81446d91111962caf8303da3484e97c2e67bee69
+Author:     Devan <30158281+devan1997@users.noreply.github.com>
+AuthorDate: Wed Dec 30 16:45:07 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Dec 30 16:45:07 2026 +0200
+
+    Create lean-mathematical-verification agent template
+    
+    Added a template for a custom agent configuration.
+
+ .github/agents/lean-mathematical-verification.agent.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+===== DIFFERENCES: LOCAL MAIN VS REMOTE MAIN =====
+ .../agents/lean-mathematical-verification.agent.md | 90 ++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+
+===== COMMITS ON REMOTE MAIN NOT IN LOCAL MAIN =====
+73cd0ce Create Lean Mathematical Verification Agent configuration
+81446d9 Create lean-mathematical-verification agent template
+
+===== COMMITS ON LOCAL MAIN NOT IN REMOTE MAIN =====

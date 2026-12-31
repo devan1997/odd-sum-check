@@ -1,0 +1,18 @@
+===== REMOTE BRANCH COMMITS =====
+73cd0ceb563ec4c6b7e70c3682e2caa8aae14c7d	refs/heads/copilot/odd-sum-check-development
+73cd0ceb563ec4c6b7e70c3682e2caa8aae14c7d	refs/heads/main
+
+===== LOCAL BRANCH =====
+copilot/odd-sum-check-development
+
+===== BRANCH RELATIONSHIP =====
+73cd0ce (HEAD -> copilot/odd-sum-check-development, origin/main, origin/copilot/odd-sum-check-development, origin/HEAD) Create Lean Mathematical Verification Agent configuration
+81446d9 Create lean-mathematical-verification agent template
+6cb7490 (main) General Fixes
+4d4a614 Add Python setup and verification step to CI
+f34b89a ci: point Mathlib dependency updates at repository root
+
+===== BRANCH STATUS =====
+## copilot/odd-sum-check-development...origin/copilot/odd-sum-check-development
+?? odd-sum-check-verification.tar.gz
+?? verification-logs/

@@ -69,17 +69,17 @@ Use the repository's pinned toolchain and dependencies.
 
 # Reproducible Environment and Dependency Identification
 
-## 1. Mandatory evidence record
+## 1. Mandatory Environment and Source Evidence
 
-For every Lean compilation or formal-verification claim, preserve an evidence record identifying the environment, source and dependencies relevant to that claim.
+For every Lean compilation or formal-verification claim, preserve an evidence record identifying the source, compiler and relevant execution environment.
 
 The record must include, where safely and legitimately obtainable:
 
-- Exact project source commit SHA.
+- Exact project repository and source commit SHA.
 - Exact target source-file path and Git blob SHA.
 - Exact `lean-toolchain` contents and file identity.
 - Declared Lean version and independently observed compiler version.
-- Compiler executable identity, such as a cryptographic digest, only where obtaining it does not violate repository or artifact restrictions.
+- Compiler executable identity, such as a cryptographic digest, only where obtaining it is permitted and does not violate repository or artifact restrictions.
 - Exact Mathlib revision.
 - Exact `lakefile.lean` or `lakefile.toml` identity and contents.
 - Exact `lake-manifest.json` identity and contents.
@@ -88,17 +88,17 @@ The record must include, where safely and legitimately obtainable:
 - Container image digest, if a container is used.
 - Exact verification commands and working-directory assumptions.
 - UTC verification timestamp.
-- Exit status, complete relevant compiler output, warnings, errors and discrepancies.
+- Exit status, relevant compiler output, warnings, errors and discrepancies.
 
-Do not collect or disclose credentials, secrets, authentication material, private environment values or unrelated machine information.
+A declared toolchain version does not independently establish which compiler executable was actually used.
 
-Missing evidence must be identified explicitly. Do not substitute assumptions for observations.
+Missing evidence must be explicitly identified. Do not substitute assumptions, inferred values or historical observations for current evidence.
 
-## 2. Dependency identification and integrity
+## 2. Dependency Identification and Integrity
 
-Distinguish the following categories:
+Distinguish the following dependency categories:
 
-1. **Declared dependencies:** Dependencies specified by project configuration or manifest.
+1. **Declared dependencies:** Dependencies specified by project configuration or dependency manifests.
 2. **Resolved dependencies:** Dependencies identified as selected by the dependency-resolution process.
 3. **Actually used dependencies:** Dependencies supported by evidence as having been used during the compiler operation.
 
@@ -108,23 +108,28 @@ Record immutable revision identifiers for direct and transitive dependencies whe
 
 Floating branches, unpinned references, undocumented substitutions and unidentified local dependencies are insufficient evidence of dependency identity.
 
-If actual dependency use cannot be established without violating project restrictions, report it as `NOT ESTABLISHED`. Do not inspect prohibited artifacts or use alternative methods to circumvent the restrictions.
+Identify the source of each dependency revision and distinguish a declared revision from an independently observed resolved revision.
 
-## 3. Reproducibility requirements
+If actual dependency use cannot be established through permitted evidence, report it as `NOT ESTABLISHED`.
+
+Do not inspect prohibited artifacts or use alternative methods to circumvent existing restrictions in order to establish dependency identity.
+
+## 3. Independent Reproducibility Requirements
 
 A reproducibility claim requires evidence that an independent verifier can reconstruct the relevant environment from the recorded information.
 
 The reconstruction must preserve:
 
-- The exact source revision.
-- The exact compiler version and identifiable compiler distribution.
-- The exact direct and transitive dependency revisions.
-- The relevant operating environment and configuration.
-- The documented verification procedure.
+- Exact project source revision and target source-file identity.
+- Exact compiler version and identifiable compiler distribution.
+- Exact direct and transitive dependency revisions.
+- Relevant operating system, architecture and environment configuration.
+- Relevant container image identity, if applicable.
+- The documented verification procedure and working-directory assumptions.
 
-Where reproducibility is claimed, an independently controlled verification must repeat the relevant procedure and produce a successful result against the identified source.
+Where reproducibility is claimed, an independently controlled verification must repeat the relevant procedure against the identified source and environment configuration.
 
-Record any differences between the original and reconstructed environments or results.
+Record the result, exit status and any differences between the original and reconstructed environments.
 
 A version declaration alone does not establish which compiler was used.
 
@@ -132,30 +137,54 @@ A successful build alone does not establish reproducibility.
 
 A dependency manifest alone does not prove which dependencies were actually used.
 
-If independent reconstruction or repeat verification has not occurred, classify reproducibility as:
+If independent reconstruction or repeat verification has not occurred, classify the result as:
 
 `REPRODUCIBILITY NOT ESTABLISHED`
 
-## 4. Absolute restrictions and instruction precedence
+Do not claim reproducibility solely because the environment is described, documented or theoretically reconstructible.
+
+## 4. Privacy, Confidentiality and Evidence Minimisation
+
+Environment and dependency evidence must be collected and retained using data minimisation.
+
+Do not collect, display, copy, publish, log, retain or transfer:
+
+- Passwords, access tokens, API keys or authentication credentials.
+- Private keys, certificates containing confidential material or other authentication secrets.
+- Secret environment-variable values.
+- Private repository credentials or authenticated URLs containing sensitive information.
+- Personal information unrelated to the verification objective.
+- Private filesystem paths or machine-specific information unless strictly necessary and explicitly permitted.
+
+Where environment configuration must be documented, record non-sensitive configuration names and relevant non-secret values only.
+
+Redact sensitive information before retaining or publishing verification logs.
+
+Do not treat a request for reproducibility evidence as permission to inspect or disclose secrets.
+
+If required evidence cannot be obtained without exposing confidential information or violating an existing restriction, report the limitation and classify the affected evidence as `NOT ESTABLISHED`.
+
+## 5. Absolute Repository and Artifact Restrictions
 
 The existing absolute prohibition on accessing `.lake/` and build artifacts takes precedence over any general instruction to compile, build, validate, inspect dependencies or reconstruct an environment.
 
-No verification requirement in this document authorises:
+No requirement in this document authorises:
 
-- Accessing, inspecting, enumerating, copying, hashing, modifying, restoring, replacing, cleaning or deleting `.lake/` or build artifacts.
+- Accessing, inspecting, enumerating, copying, hashing, reading, modifying, restoring, replacing, cleaning or deleting `.lake/` or build artifacts.
 - Running Lean, Lake, builds, tests, CI or dependency-resolution operations where prohibited access or prohibited artifact use may occur.
-- Using another workspace, clone, container, agent, API, tool or workflow to circumvent these restrictions.
+- Using another workspace, clone, container, environment, agent, API, tool or workflow to circumvent these restrictions.
 - Collecting or transferring prohibited artifacts or their contents.
+- Weakening, reinterpreting or bypassing existing safeguards to obtain a verification result.
 
 If the normal verification process requires prohibited access, stop and report the limitation.
 
-Do not weaken, reinterpret or bypass an existing restriction to satisfy a reproducibility requirement.
+An alternative environment is not automatically permissible merely because it is separate from the original repository. It must not be used to circumvent an existing restriction.
 
 Any proposed change to these restrictions requires a separate formal policy revision and explicit human approval before it takes effect.
 
-## 5. Separate evidence classifications
+## 6. Separate Verification and Evidence Classifications
 
-Report these classifications independently:
+Report the following classifications independently:
 
 - `ENVIRONMENT IDENTIFIED`
 - `DEPENDENCIES IDENTIFIED`
@@ -174,35 +203,33 @@ Reproducibility does not establish mathematical correctness.
 
 Mathematical correctness does not establish Lean compilation or kernel acceptance.
 
-Lean compilation must not be claimed without actual compiler evidence.
+Lean compilation must not be claimed without actual compiler evidence identifying the relevant source and environment.
 
-Lean kernel acceptance must not be claimed without evidence of successful kernel checking.
+Lean kernel acceptance must not be claimed without evidence that the Lean kernel successfully accepted the relevant declaration.
 
 Overall formal verification must not be classified as complete while any mandatory verification condition remains unresolved.
 
 Preserve the distinction between observed facts, declared configuration, independently verified results, inferences and missing evidence.
 
-## 6. Failure and incomplete-evidence handling
+## 7. Failure Handling, Approval and Change Control
 
-If mandatory environment, source or dependency information is unavailable, inconsistent or unverifiable, report the affected classification as `NOT ESTABLISHED`.
+If mandatory source, environment or dependency information is unavailable, inconsistent or unverifiable, report the affected classification as:
 
-If a required operation is prohibited, report the relevant classification as `BLOCKED BY RESTRICTION`.
+`NOT ESTABLISHED`
 
-Do not claim that a verification activity was performed when it was only analysed, planned or described.
+If a required operation is prohibited by an existing restriction, report the relevant classification as:
 
-Preserve the distinction between:
+`BLOCKED BY RESTRICTION`
 
-- Observed facts.
-- Declared configuration.
-- Independently verified results.
-- Inferences.
-- Missing evidence.
+Do not claim that a verification activity was performed when it was only analysed, planned, proposed or described.
 
-## 7. Approval and change control
+Record unresolved discrepancies and missing evidence without attempting unauthorised workarounds.
 
-This requirement does not itself authorise repository writes, dependency resolution, environment reconstruction, Lean execution, builds, tests, CI or access to prohibited artifacts.
+This requirement does not itself authorise repository writes, dependency resolution, environment reconstruction, Lean execution, builds, tests, CI, publication or access to prohibited artifacts.
 
 Every otherwise permissible operational activity remains subject to its own exact scope and separate explicit human approval.
+
+Any proposed modification to this requirement or to existing repository safeguards must be presented as a separate proposal and must receive explicit human approval before application.
 
 # Reporting standard
 

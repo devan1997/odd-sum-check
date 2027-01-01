@@ -1,5 +1,0 @@
-===== VERIFY ROOT WORKFLOW DIRECTORY =====
-/workspaces/odd-sum-check
-
-drwxrwxrwx+ 3 root root 4096 Dec 30 01:52 .github
-drwxrwxrwx+ 2 root root 4096 Dec 30 01:52 .github/workflows

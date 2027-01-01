@@ -1,4 +1,4 @@
-/-
+/- 
 Copyright (c) 2025 Odd Sum Check contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Odd Sum Check contributors
@@ -27,7 +27,6 @@ theorem sum_first_n_odds (n : ℕ) :
   | succ n ih =>
       rw [Finset.sum_range_succ]
       rw [ih]
-      simp only [Nat.succ_eq_add_one]
       ring
 
 #print axioms sum_first_n_odds

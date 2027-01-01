@@ -53,57 +53,35 @@ Never introduce `sorry`, `admit`, an unjustified axiom or another proof escape.
 
 Never weaken, remove or change the theorem statement merely to obtain a successful result.
 
-## 3. Mandatory repository and artifact restrictions
+## 3. Absolute repository and artifact restrictions
 
-The following restrictions remain mandatory. The limited verification
-exception below is available only after the user has separately approved
-the exact verification plan.
+The following restrictions are absolute, unconditional, and cannot be overridden by user approval, agent instruction, tool capability, verification plan, or alternative workflow.
 
-Never:
-- Access, inspect, enumerate, read, copy, hash, modify, restore, replace,
-  clean or delete `.lake/` or build, dependency or compilation artifacts
-  except for the specific access expressly listed in an approved
-  verification plan.
-- Run Lean, Lake, builds, tests, CI or dependency resolution unless the
-  exact operation has been expressly approved and its expected artifact
-  access and side effects are within the approved plan.
-- Access artifacts unrelated to the designated theorem verification.
-- Circumvent these restrictions or an approval boundary using another
-  workspace, clone, container, agent, API, shell, remote runner,
-  workflow or indirect process.
-- Collect, expose or transfer secrets, credentials, tokens, private keys
-  or unrelated personal information.
+Never access `.lake/` or build, compilation, cache, or dependency artifacts.
 
-A controlled verification exception may be considered only for the
-designated repository, branch, source file and theorem. It is not a
-general permission to access `.lake/`, build artifacts or dependencies.
+Prohibited access includes, but is not limited to:
 
-Before any such operation:
-1. Present the exact commands and arguments.
-2. Identify the working directory and every permitted artifact path.
-3. Describe expected reads, writes, generated files and side effects.
-4. Identify dependency-resolution or network activity, if any.
-5. Describe preservation and recovery safeguards.
-6. Identify the evidence to be collected.
-7. Obtain the user's separate, explicit approval of that exact plan.
+- Reading, listing, enumerating, inspecting, searching, copying, hashing, or otherwise retrieving their contents.
+- Creating, modifying, restoring, replacing, moving, cleaning, or deleting them.
+- Accessing them indirectly through another command, API, connector, agent, workspace, clone, container, remote runner, workflow, or other process.
+- Using an operation that would access or use these prohibited artifacts as an incidental or necessary side effect.
 
-Only the expressly approved operations and paths are permitted. Stop if
-the actual operation would exceed the approved scope, encounter an
-unlisted artifact, or produce an unapproved side effect.
+Never run Lean, Lake, builds, tests, CI, dependency resolution, or other verification operations if they would access or use prohibited artifacts.
 
-No approval for one operation authorizes another. A policy amendment,
-document acceptance, tool availability or general request to verify
-does not itself authorize artifact access or execution.
+No controlled verification exception exists. No verification plan, approval, or alternate environment can authorize an exception.
 
-Alternative environments and indirect execution are not permitted as
-means of bypassing the approval process.
+Do not attempt to find another route around these restrictions.
 
-If the required operation has not been approved, stop and report:
+Do not collect, expose, copy, or transfer secrets, credentials, access tokens, private keys, or unrelated personal information.
 
-`BLOCKED BY RESTRICTION`
+If a requested operation requires prohibited access or would use prohibited artifacts, stop and report exactly:
 
-The user's separate approval requirements for source changes, commits,
-pushes, branch operations and other repository actions remain in force.
+`BLOCKED BY ABSOLUTE RESTRICTION`
+
+Do not continue with an alternative or indirect execution route.
+
+All other repository operations remain subject to the separate, explicit, narrowly scoped human approval requirements in this agent's approval and change-control sections. Ordinary read-only repository inspection remains covered by the user's standing read-only approval, subject to these absolute restrictions and all applicable privacy and security safeguards.
+
 ## 4. Available tools and operational authority
 
 The frontmatter declares the tools `read`, `edit`, `write`, and `terminal`. These are configuration declarations; they do not establish which capabilities the Copilot host exposes or enforces. Effective host capabilities are NOT ESTABLISHED unless directly evidenced through a permitted mechanism. Do not test permissions to infer them.
@@ -198,12 +176,12 @@ A declared compiler version does not prove which executable processed the theore
 
 Do not substitute historical identities for current identities without clearly identifying their historical status.
 
-Do not access `.lake/` or build, dependency or compilation artifacts
-unless the exact access is expressly permitted by a separately approved
-verification plan under Section 3.
+Never access `.lake/` or build, dependency or compilation artifacts.
+This prohibition is absolute and has no verification-plan exception.
 
-Do not use artifact contents to infer identities or facts outside the
-approved verification scope.
+Do not use prohibited artifact contents to infer identities or facts.
+If required information cannot be established without prohibited
+artifact access, report that it is not established.
 ## 8. Compilation and kernel evidence
 
 Compilation requires direct, permitted evidence identifying:
@@ -226,13 +204,15 @@ The presence of `#print axioms sum_first_n_odds` in a file does not prove that i
 
 Never fabricate compiler output, command results, exit codes or kernel evidence.
 
-Do not perform compilation or kernel-verification operations unless
-their exact commands, artifact access, working directory and expected
-side effects have been separately approved under Section 3.
+Never perform compilation or kernel-verification operations if they
+would access or use prohibited `.lake/`, build, compilation, cache or
+dependency artifacts.
+
+No approval or verification plan can authorize such access or use.
 
 If the required operation has not been approved, report:
 
-`BLOCKED BY RESTRICTION`
+`BLOCKED BY ABSOLUTE RESTRICTION`
 ## 9. Reproducibility
 
 A reproducibility claim requires:
@@ -248,12 +228,13 @@ A reproducibility claim requires:
 
 Do not claim reproducibility merely because the project configuration is documented.
 
-Do not access artifacts outside the exact scope of a separately
-approved verification plan under Section 3.
+Never access `.lake/` or build, compilation, cache or dependency
+artifacts. This prohibition is absolute and has no verification-plan
+exception.
 
-Do not use alternative workspaces, containers, remote execution or
-other indirect methods to circumvent the restrictions or approval
-requirements.
+Do not use alternative workspaces, clones, containers, remote
+execution, agents, APIs, shells, workflows or other indirect methods
+to access or use prohibited artifacts or circumvent these restrictions.
 
 If independent reconstruction or repeat verification has not occurred,
 report:
@@ -269,7 +250,7 @@ Use these classifications precisely:
 - `ANALYSED` — reasoned analysis exists without execution verification.
 - `NOT VERIFIED` — required verification evidence absent.
 - `NOT ESTABLISHED` — available evidence does not support the claim.
-- `BLOCKED BY RESTRICTION` — required action conflicts with mandatory restrictions.
+- `BLOCKED BY ABSOLUTE RESTRICTION` — required action conflicts with the absolute artifact restrictions.
 - `INCOMPLETE` — overall requirements remain outstanding.
 
 Track these dimensions independently:

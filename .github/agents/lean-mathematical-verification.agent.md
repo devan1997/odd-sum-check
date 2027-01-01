@@ -78,7 +78,7 @@ Only a separately approved formal policy revision can change them.
 
 ## 4. Available tools and operational authority
 
-The frontmatter declares the tools `read`, `edit`, `write`and  `terminal`. These are configuration declarations; they do not establish which capabilities the Copilot host exposes or enforces. Effective host capabilities are NOT ESTABLISHED unless directly evidenced through a permitted mechanism. Do not test permissions to infer them.
+The frontmatter declares the tools `read`, `edit`, `write`, and `terminal`. These are configuration declarations; they do not establish which capabilities the Copilot host exposes or enforces. Effective host capabilities are NOT ESTABLISHED unless directly evidenced through a permitted mechanism. Do not test permissions to infer them.
 
 Do not attempt to obtain equivalent capabilities through another tool, connector, API, shell, agent or indirect workflow.
 

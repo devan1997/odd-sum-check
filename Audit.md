@@ -67,27 +67,70 @@ Prove that the sum of the first n positive
 odd integers equals n squared.
 
 ## 2. Formal verification
-- [ ] Lean 4 compilation successful
-- [ ] Mathlib dependency loaded
-- [ ] Theorem accepted by Lean
-- [ ] No remaining proof goals
+
+- [ ] Exact intended source identity established.
+- [ ] Lean environment and dependency revisions identified.
+- [ ] Lean 4 compilation successful.
+- [ ] Target theorem accepted by the Lean kernel.
+- [ ] No remaining proof goals in the accepted declaration.
+
+Compilation evidence must identify the exact source and compiler
+environment. A successful build alone does not establish every
+requirement for a complete formal-verification claim.
 
 ## 3. Proof integrity
-- [ ] No sorry
-- [ ] No admit
-- [ ] No unverified axioms introduced
-- [ ] No circular reasoning in the mathematical argument
+
+- [ ] No `sorry` or `admit` in the accepted proof.
+- [ ] Axiom dependencies inspected and assessed.
+- [ ] No unverified axioms introduced.
+- [ ] Mathematical argument independently checked for circular reasoning.
+
+The presence of `#print axioms` in a source file does not establish
+that the command was executed or that the theorem is axiom-free.
+Proof-integrity conclusions require evidence from the actual
+accepted declaration and relevant dependencies.
 
 ## 4. Computational verification
-- [ ] Python tests executed
-- [ ] All test cases passed
-- [ ] Results reproducible
 
-## 5. Reproducibility
-- [ ] Lean version recorded
-- [ ] Mathlib dependency version pinned
-- [ ] lake-manifest.json retained
-- [ ] Source files committed to GitHub
+- [ ] Python tests executed, if computational testing is desired.
+- [ ] All recorded test cases passed.
+- [ ] Test procedure and results are reproducible.
+
+Python tests provide supplementary computational evidence.
+They are not a substitute for Lean compilation, kernel acceptance,
+or a mathematically rigorous proof.
+
+## 5. Reproducibility and source management
+
+- [ ] Lean version recorded.
+- [ ] Declared Mathlib dependency revision recorded.
+- [ ] Resolved Mathlib dependency revision identified.
+- [ ] Actual dependency used during compilation identified.
+- [ ] `lake-manifest.json` retained and its relevance established.
+- [ ] Verification procedure, output, and exit status recorded.
+- [ ] Source commit and file identity recorded.
+
+Declared dependency versions must be distinguished from resolved
+and actually used dependency revisions. Retaining a manifest or
+committing source files does not, by itself, establish successful
+compilation or reproducibility.
+
+## 6. Final conclusion
+
+The theorem is mathematically established by induction.
+
+Its Lean formal verification remains INCOMPLETE until the exact
+intended source is successfully compiled in an identified Lean
+environment, the theorem is accepted by the Lean kernel, proof
+integrity is adequately established, and the result is reproducible.
+
+A successful Lean build would provide compilation evidence, but
+would not by itself establish every requirement for a complete
+formal-verification claim.
+
+Python tests, if performed, provide supplementary computational
+evidence. They are not a substitute for Lean compilation or
+kernel acceptance.
 
 ## 6. Final conclusion
 

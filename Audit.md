@@ -63,8 +63,7 @@ Status: CLOSED
 - This closure records the workflow checkpoint only. It does not claim formal verification, authorize further theorem development, or grant permission for any additional repository operation.
 
 ## 1. Research objective
-Prove that the sum of the first n positive
-odd integers equals n squared.
+Prove that the sum of the first n positive odd integers equals n squared.
 
 ## 2. Formal verification
 
@@ -131,12 +130,3 @@ formal-verification claim.
 Python tests, if performed, provide supplementary computational
 evidence. They are not a substitute for Lean compilation or
 kernel acceptance.
-
-## 6. Final conclusion
-
-The theorem is mathematically established by
-induction and formally verified if the Lean
-build completes successfully.
-
-Python tests provide supplementary evidence.
-They are not a substitute for formal proof.

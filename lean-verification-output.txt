@@ -1,0 +1,2 @@
+bash: lake: command not found
+EXIT_CODE=127

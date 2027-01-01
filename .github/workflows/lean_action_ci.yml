@@ -23,6 +23,8 @@ jobs:
 
       - name: Generate documentation and deploy to GitHub Pages
         uses: leanprover-community/docgen-action@main
+        with:
+          build-page: false
 
       - name: Set up Python
         uses: actions/setup-python@v5

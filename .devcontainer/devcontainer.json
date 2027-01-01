@@ -1,0 +1,4 @@
+{
+  "name": "Odd Sum Check — Lean 4",
+  "postCreateCommand": "bash .devcontainer/setup-lean.sh"
+}

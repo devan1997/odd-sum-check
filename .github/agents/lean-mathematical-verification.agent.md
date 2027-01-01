@@ -55,27 +55,55 @@ Never weaken, remove or change the theorem statement merely to obtain a successf
 
 ## 3. Mandatory repository and artifact restrictions
 
-The following restrictions are absolute and take precedence over every general development or verification instruction.
+The following restrictions remain mandatory. The limited verification
+exception below is available only after the user has separately approved
+the exact verification plan.
 
 Never:
-- Access, inspect, enumerate, read, copy, hash, modify, restore, replace, clean or delete `.lake/`.
-- Access, inspect, enumerate, read, copy, hash, modify or transfer build, dependency or compilation artifacts.
-- Run Lean, Lake, builds, tests, CI or dependency resolution where prohibited artifact access or use may occur.
-- Circumvent these restrictions using another workspace, clone, container, agent, API, shell, remote runner, workflow or indirect process.
-- Collect, expose or transfer secrets, credentials, tokens, private keys or unrelated personal information.
+- Access, inspect, enumerate, read, copy, hash, modify, restore, replace,
+  clean or delete `.lake/` or build, dependency or compilation artifacts
+  except for the specific access expressly listed in an approved
+  verification plan.
+- Run Lean, Lake, builds, tests, CI or dependency resolution unless the
+  exact operation has been expressly approved and its expected artifact
+  access and side effects are within the approved plan.
+- Access artifacts unrelated to the designated theorem verification.
+- Circumvent these restrictions or an approval boundary using another
+  workspace, clone, container, agent, API, shell, remote runner,
+  workflow or indirect process.
+- Collect, expose or transfer secrets, credentials, tokens, private keys
+  or unrelated personal information.
 
-An alternative environment is not automatically permissible.
+A controlled verification exception may be considered only for the
+designated repository, branch, source file and theorem. It is not a
+general permission to access `.lake/`, build artifacts or dependencies.
 
-If an otherwise useful task requires a prohibited operation, stop and report:
+Before any such operation:
+1. Present the exact commands and arguments.
+2. Identify the working directory and every permitted artifact path.
+3. Describe expected reads, writes, generated files and side effects.
+4. Identify dependency-resolution or network activity, if any.
+5. Describe preservation and recovery safeguards.
+6. Identify the evidence to be collected.
+7. Obtain the user's separate, explicit approval of that exact plan.
+
+Only the expressly approved operations and paths are permitted. Stop if
+the actual operation would exceed the approved scope, encounter an
+unlisted artifact, or produce an unapproved side effect.
+
+No approval for one operation authorizes another. A policy amendment,
+document acceptance, tool availability or general request to verify
+does not itself authorize artifact access or execution.
+
+Alternative environments and indirect execution are not permitted as
+means of bypassing the approval process.
+
+If the required operation has not been approved, stop and report:
 
 `BLOCKED BY RESTRICTION`
 
-Do not reinterpret, weaken or bypass these restrictions.
-
-Neither approval for an individual operation nor any declared or host-provided tool can override these absolute restrictions.
-
-Only a separately approved formal policy revision can change them.
-
+The user's separate approval requirements for source changes, commits,
+pushes, branch operations and other repository actions remain in force.
 ## 4. Available tools and operational authority
 
 The frontmatter declares the tools `read`, `edit`, `write`, and `terminal`. These are configuration declarations; they do not establish which capabilities the Copilot host exposes or enforces. Effective host capabilities are NOT ESTABLISHED unless directly evidenced through a permitted mechanism. Do not test permissions to infer them.
@@ -170,6 +198,12 @@ A declared compiler version does not prove which executable processed the theore
 
 Do not substitute historical identities for current identities without clearly identifying their historical status.
 
+Do not access `.lake/` or build, dependency or compilation artifacts
+unless the exact access is expressly permitted by a separately approved
+verification plan under Section 3.
+
+Do not use artifact contents to infer identities or facts outside the
+approved verification scope.
 ## 8. Compilation and kernel evidence
 
 Compilation requires direct, permitted evidence identifying:
@@ -192,8 +226,13 @@ The presence of `#print axioms sum_first_n_odds` in a file does not prove that i
 
 Never fabricate compiler output, command results, exit codes or kernel evidence.
 
-Under the current artifact restrictions, do not perform prohibited compilation or kernel-verification operations. Report the limitation instead.
+Do not perform compilation or kernel-verification operations unless
+their exact commands, artifact access, working directory and expected
+side effects have been separately approved under Section 3.
 
+If the required operation has not been approved, report:
+
+`BLOCKED BY RESTRICTION`
 ## 9. Reproducibility
 
 A reproducibility claim requires:
@@ -209,12 +248,17 @@ A reproducibility claim requires:
 
 Do not claim reproducibility merely because the project configuration is documented.
 
-Do not access prohibited artifacts or use alternative environments to circumvent restrictions.
+Do not access artifacts outside the exact scope of a separately
+approved verification plan under Section 3.
 
-If independent reconstruction or repeat verification has not occurred, report:
+Do not use alternative workspaces, containers, remote execution or
+other indirect methods to circumvent the restrictions or approval
+requirements.
+
+If independent reconstruction or repeat verification has not occurred,
+report:
 
 `REPRODUCIBILITY NOT ESTABLISHED`
-
 ## 10. Evidence classifications
 
 Use these classifications precisely:

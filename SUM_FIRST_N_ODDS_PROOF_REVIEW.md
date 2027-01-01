@@ -1,30 +1,30 @@
-# Formal Proof Review: \`sum_first_n_odds\`
+# Formal Proof Review: `sum_first_n_odds`
 
-**Project:** \`odd-sum-check\`  
-**Repository:** \`devan1997/odd-sum-check\`  
-**Branch:** \`proof/sum-first-n-odds-induction\`  
-**Reviewed source commit:** \`dd68085a09d2f5fb8d5db6640d7f8f516c3cedce\`  
-**Source file:** \`OddSumCheck/Basic.lean\`  
-**Source blob:** \`fbcd466e776327c72086b71b9452e41ac234e0de\`  
+**Project:** `odd-sum-check`  
+**Repository:** `devan1997/odd-sum-check`  
+**Branch:** `proof/sum-first-n-odds-induction`  
+**Reviewed source commit:** `dd68085a09d2f5fb8d5db6640d7f8f516c3cedce`  
+**Source file:** `OddSumCheck/Basic.lean`  
+**Source blob:** `fbcd466e776327c72086b71b9452e41ac234e0de`  
 **Review stage:** 38L-R29  
 **Review type:** Independent mathematical and Lean proof analysis
 
 ## 1. Theorem
 
-\`\`\`lean
+```lean
 theorem sum_first_n_odds (n : ℕ) :
     ∑ k ∈ Finset.range n, (2 * k + 1) = n ^ 2
-\`\`\`
+```
 
-The theorem states that the sum of the first \`n\` positive odd natural numbers equals \`n\` squared.
+The theorem states that the sum of the first `n` positive odd natural numbers equals `n` squared.
 
 ## 2. Mathematical proof
 
-We prove the statement by induction on \`n\`.
+We prove the statement by induction on `n`.
 
 ### Base case
 
-For \`n = 0\`, the finite range is empty. Its sum is zero, and zero squared is zero.
+For `n = 0`, the finite range is empty. Its sum is zero, and zero squared is zero.
 
 Therefore:
 
@@ -58,7 +58,7 @@ The induction is complete.
 
 ## 3. Recommended Lean proof candidate
 
-\`\`\`lean
+```lean
 theorem sum_first_n_odds (n : ℕ) :
     ∑ k ∈ Finset.range n, (2 * k + 1) = n ^ 2 := by
   induction n with
@@ -68,7 +68,7 @@ theorem sum_first_n_odds (n : ℕ) :
       rw [Finset.sum_range_succ]
       rw [ih]
       ring
-\`\`\`
+```
 
 This is the recommended minimal proof candidate based on independent analysis.
 
@@ -78,11 +78,11 @@ It has not been compiled in the specified project environment.
 
 | Tactic | Role |
 |---|---|
-| \`induction n with\` | Establishes natural-number induction |
-| \`simp\` | Closes the empty-sum base case |
-| \`Finset.sum_range_succ\` | Expands the successor finite sum |
-| \`rw [ih]\` | Applies the induction hypothesis |
-| \`ring\` | Proves the final polynomial identity |
+| `induction n with` | Establishes natural-number induction |
+| `simp` | Closes the empty-sum base case |
+| `Finset.sum_range_succ` | Expands the successor finite sum |
+| `rw [ih]` | Applies the induction hypothesis |
+| `ring` | Proves the final polynomial identity |
 
 The successor case reduces to:
 
@@ -96,11 +96,11 @@ This is a polynomial identity over the natural-number commutative semiring.
 
 The source proof at the reviewed commit includes:
 
-\`\`\`lean
+```lean
 simp only [Nat.succ_eq_add_one]
-\`\`\`
+```
 
-between the induction-hypothesis rewrite and \`ring\`.
+between the induction-hypothesis rewrite and `ring`.
 
 The proposed minimal candidate omits this normalization.
 
@@ -112,10 +112,10 @@ No source modification is recommended on the basis of this analysis alone.
 
 Previously identified project declarations:
 
-- Lean toolchain: \`leanprover/lean4:v4.38.0-rc2\`
-- Mathlib dependency version: \`v4.38.0-rc2\`
-- Resolved Mathlib revision: \`3b556f815b813d7d43e156c4ffc2c07abb413ce0\`
-- Target source imports \`Mathlib\`.
+- Lean toolchain: `leanprover/lean4:v4.38.0-rc2`
+- Mathlib dependency version: `v4.38.0-rc2`
+- Resolved Mathlib revision: `3b556f815b813d7d43e156c4ffc2c07abb413ce0`
+- Target source imports `Mathlib`.
 
 These are source-controlled declarations, not proof of the installed runtime environment.
 
@@ -139,7 +139,7 @@ These are source-controlled declarations, not proof of the installed runtime env
 
 The review was conducted without:
 
-- Accessing \`.lake/\` or build artifacts.
+- Accessing `.lake/` or build artifacts.
 - Executing Lean, Lake, Git, shell, tests or CI.
 - Changing source files or configuration.
 - Updating or resolving dependencies.
